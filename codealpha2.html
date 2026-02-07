@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiria | Color Burst</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ffffff;
+            --bg-1: #ff00cc;
+            --bg-2: #333399;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            transition: all 1.2s ease;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Glass Card */
+        .quote-container {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 85%;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        #author {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.9rem;
+        }
+
+        .btn-new {
+            background: white;
+            color: var(--bg-2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-new:hover { transform: scale(1.1); }
+
+        .btn-share {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-share:hover { background: rgba(0, 0, 0, 0.5); }
+
+        /* Animation States */
+        .hidden {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quote-container" id="container">
+        <div id="text">Inspiration is loading...</div>
+        <span id="author"></span>
+        
+        <div class="button-group">
+            <button class="btn-new" onclick="refreshApp()">New Quote</button>
+            <button class="btn-share" onclick="shareQuote()">Tweet</button>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            { text: "Creativity is intelligence having fun.", author: "Albert Einstein", color1: "#00b4db", color2: "#0083b0" },
+            { text: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs", color1: "#ed213a", color2: "#93291e" },
+            { text: "Dream big and dare to fail.", author: "Norman Vaughan", color1: "#8e2de2", color2: "#4a00e0" },
+            { text: "Everything has beauty, but not everyone sees it.", author: "Confucius", color1: "#f2994a", color2: "#f2c94c" },
+            { text: "The power of imagination makes us infinite.", author: "John Muir", color1: "#11998e", color2: "#38ef7d" },
+            { text: "Stay close to anything that makes you glad you are alive.", author: "Hafez", color1: "#ff0099", color2: "#493240" }
+        ];
+
+        function refreshApp() {
+            const container = document.getElementById('container');
+            const textEl = document.getElementById('text');
+            const authorEl = document.getElementById('author');
+            
+            // Start Animation
+            textEl.classList.add('hidden');
+            authorEl.classList.add('hidden');
+
+            setTimeout(() => {
+                const quote = quotes[Math.floor(Math.random() * quotes.length)];
+                
+                // Update Text
+                textEl.innerText = `"${quote.text}"`;
+                authorEl.innerText = `— ${quote.author}`;
+                
+                // Update Vibrant Colors
+                document.documentElement.style.setProperty('--bg-1', quote.color1);
+                document.documentElement.style.setProperty('--bg-2', quote.color2);
+                
+                // End Animation
+                textEl.classList.remove('hidden');
+                authorEl.classList.remove('hidden');
+            }, 400);
+        }
+
+        function shareQuote() {
+            const text = document.getElementById('text').innerText;
+            const author = document.getElementById('author').innerText;
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text + " " + author)}`;
+            window.open(twitterUrl, '_blank');
+        }
+
+        // Initial Load
+        window.onload = refreshApp;
+    </script>
+</body>
+</html>
